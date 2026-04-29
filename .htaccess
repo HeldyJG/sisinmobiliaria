@@ -1,0 +1,23 @@
+Options -Indexes
+
+# Límites de upload
+php_value upload_max_filesize 100M
+php_value post_max_size 500M
+php_value max_file_uploads 50
+php_value max_execution_time 300
+php_value max_input_time 300
+php_value memory_limit 512M
+
+# Bloquear acceso directo a includes/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Permitir solo imágenes en uploads/
+<FilesMatch "^(?!.*\.(jpg|jpeg|png|webp|gif|pdf)$).*$">
+    <If "%{REQUEST_URI} =~ m|^/uploads/|">
+        Order Allow,Deny
+        Deny from all
+    </If>
+</FilesMatch>
